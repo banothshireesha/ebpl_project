@@ -1,1 +1,87 @@
-# ebpl_project
+!pip -q install ipywidgets
+
+import ipywidgets as widgets
+from IPython.display import display, HTML
+
+
+responses = {
+    "hello": "Hello! Welcome to our website.",
+    "hi": "Hi! How can I help you?",
+    "how are you": "I'm doing great! How can I help you today?",
+    "services": "We provide Web Development, AI Solutions, AI Chatbots, Machine Learning, and Mobile App Development.",
+    "price": "Please contact our sales team for pricing information.",
+    "contact": "Email us at support@example.com",
+    "python": "Python is a popular programming language used for AI, Data Science and Web Development.",
+    "ai": "Artificial Intelligence enables computers to perform tasks that normally require human intelligence.",
+    "machine learning": "Machine Learning is a branch of AI where systems learn from data.",
+    "thank you": "You're welcome!",
+    "thanks": "Happy to help!",
+    "bye": "Thank you for visiting. Have a wonderful day!"
+}
+
+
+def chatbot(message):
+
+    message = message.lower().strip()
+
+    for key in responses:
+        if key in message:
+            return responses[key]
+
+    return "Sorry, I don't understand that question. Please ask something else."
+
+
+
+display(HTML("<h2 style='color:blue'>🤖 AI Chatbot</h2>"))
+
+output = widgets.Output(layout={
+    'border':'1px solid gray',
+    'height':'400px',
+    'width':'700px',
+    'overflow_y':'auto'
+})
+
+textbox = widgets.Text(
+    placeholder='Type your message...',
+    layout=widgets.Layout(width='550px')
+)
+
+button = widgets.Button(
+    description='Send',
+    button_style='success'
+)
+
+clear = widgets.Button(
+    description='Clear Chat',
+    button_style='danger'
+)
+
+
+def send(b):
+
+    user = textbox.value
+
+    if user == "":
+        return
+
+    bot = chatbot(user)
+
+    with output:
+        print("You :", user)
+        print("Bot :", bot)
+        print("--------------------------------------")
+
+    textbox.value = ""
+
+button.on_click(send)
+
+
+
+def clear_chat(b):
+
+    output.clear_output()
+
+clear.on_click(clear_chat)
+
+display(output)
+display(widgets.HBox([textbox, button, clear]))
